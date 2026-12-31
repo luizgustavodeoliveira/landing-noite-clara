@@ -1,0 +1,128 @@
+@font-face { font-family: "Archivo Larga"; src: url("../fontes/archivo-larga-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Noite Clara Texto"; src: url("../fontes/source-sans-3.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --noite: #11171a;
+  --muro: #26323a;
+  --luz: #ffe8b0;
+  --telha: #e4572e;
+  --claro: #f4f6f5;
+  --texto: #15191c;
+  --margem: clamp(20px, 5vw, 72px);
+  --titulo: "Archivo Larga", "Arial Black", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--claro); color: var(--texto); font: 400 1.125rem/1.5 "Noite Clara Texto", system-ui, sans-serif; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--titulo); font-weight: 800; line-height: 1.05; text-wrap: balance; }
+ul { list-style: none; }
+
+:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; box-shadow: 0 0 0 7px var(--noite); }
+
+.pular { position: fixed; z-index: 20; left: 12px; top: 12px; padding: 12px 18px; background: var(--luz); color: var(--texto); transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 4px; background: var(--telha); color: var(--texto); font-weight: 700; text-decoration: none; }
+.botao:hover { background: var(--luz); }
+
+.topo { position: absolute; z-index: 5; inset: 0 0 auto; padding: 10px var(--margem); }
+.marca { display: inline-flex; align-items: center; min-height: 44px; color: var(--claro); font: 800 1.05rem/1 var(--titulo); text-decoration: none; }
+
+/* ---------- Cena: versão parada (sem JavaScript ou com movimento reduzido) ---------- */
+.cena { position: relative; background: var(--noite); color: var(--claro); }
+.fixo { padding: 84px 0 56px; }
+.fala { padding: 0 var(--margem); }
+.fala h1, .fala h2 { font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem); max-width: 13em; }
+.fala p { margin-top: 14px; font-size: 1.2rem; max-width: 30em; }
+.acao { margin-top: 24px; }
+.dica { display: none; }
+
+.moldura { position: relative; height: min(92vw, 640px); margin: 36px 0; overflow: hidden; }
+/* O palco cobre a moldura e mantém a proporção da ilustração, para os marcadores baterem com as câmeras */
+.palco { position: absolute; left: 50%; bottom: 0; height: max(100%, 45vw); aspect-ratio: 20 / 9; transform: translateX(-50%); }
+.casa { position: absolute; inset: 0; }
+.camada { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+
+.marcador { position: absolute; left: var(--x); top: var(--y); width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--claro); font: 700 1rem/1 "Noite Clara Texto", system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.marcador::before { content: ""; position: absolute; inset: 9px; border: 2px solid var(--luz); border-radius: 50%; background: rgb(17 23 26 / .72); }
+.marcador::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--luz); }
+.marcador:hover::before { background: var(--muro); }
+.etiqueta { position: absolute; top: 50%; left: 44px; transform: translateY(-50%); padding: 7px 10px; border-radius: 3px; background: var(--noite); white-space: nowrap; }
+.m-portao .etiqueta, .m-porta .etiqueta { left: auto; right: 44px; }
+
+/* Posições impressas por ferramentas/gerar_cena.py */
+.m-portao { --x:64.01%; --y:62.97%; }
+.m-garagem { --x:74.56%; --y:54.49%; }
+.m-quintal { --x:42.13%; --y:41.83%; }
+.m-porta { --x:56.41%; --y:52.73%; }
+.legendas { display: grid; gap: 28px; padding: 0 var(--margem); margin-bottom: 48px; }
+.legendas h2 { font-size: 1.3rem; color: var(--luz); }
+.legendas p { margin-top: 8px; max-width: 32em; }
+.legendas li { scroll-margin: 24px; }
+.legendas li:target, html:not(.anima) .legendas li.visivel { box-shadow: 0 0 0 10px var(--muro); background: var(--muro); }
+@media (min-width: 700px) { .legendas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .legendas { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-aspect-ratio: 1/1) {
+  .moldura { height: 125vw; }
+  .palco { height: 165vw; bottom: -18vw; aspect-ratio: 1; }
+  .m-portao { --x:60.45%; --y:61.77%; }
+  .m-garagem { --x:68.52%; --y:53.61%; }
+  .m-quintal { --x:41.22%; --y:45.30%; }
+  .m-porta { --x:56.26%; --y:52.09%; }
+  .etiqueta { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Cena: versão com rolagem ---------- */
+.anima .cena { height: 560vh; height: 560svh; }
+.anima .fixo { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; overflow: hidden; }
+.anima .moldura { position: absolute; inset: 0; height: auto; margin: 0; }
+.anima .palco { height: max(100%, 45vw); bottom: 0; }
+.anima .ceu, .anima .casa, .anima .plantas { will-change: transform; transform-origin: 54% 62%; }
+.anima .luz { opacity: 0; transition: opacity .7s ease-out; will-change: opacity; }
+.anima .luz.fraca { opacity: .38; }
+.anima .luz.acesa { opacity: 1; }
+
+.anima .fala { position: absolute; z-index: 2; inset: 0; padding: 92px var(--margem) calc(100lvh - 100svh + 26px); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.anima .fala a { pointer-events: auto; }
+.anima .fala, .anima .legendas li { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .4s, transform .4s, visibility 0s .4s; }
+.anima .fala.visivel, .anima .legendas li.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .12s, transform .5s .12s, visibility 0s; }
+.anima .acao { margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
+.anima .dica { display: block; font-size: 1rem; text-shadow: 0 0 6px var(--noite); }
+
+.anima .legendas { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(100lvh - 100svh); display: block; margin: 0; padding: 0; pointer-events: none; }
+.anima .legendas li { position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 16px 18px 18px; background: var(--noite); border-radius: 6px; }
+.anima .legendas p { margin-top: 6px; }
+
+.passos { display: none; }
+.anima .passos { display: block; position: absolute; inset: 0 0 auto; pointer-events: none; }
+.passos i { display: block; height: 92vh; height: 92svh; }
+.passos i:last-child { height: 100vh; height: 100svh; }
+
+.anima .marcador::before { transition: transform .3s; }
+.anima .marcador[aria-pressed="true"]::before { transform: scale(1.25); }
+.anima .marcador[aria-pressed="true"] .etiqueta { background: var(--luz); color: var(--texto); }
+
+@media (max-aspect-ratio: 1/1) { .anima .final { padding-top: 40px; } }
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .m-garagem .etiqueta { left: auto; right: 0; top: -12px; }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  .anima .fala { justify-content: flex-start; gap: 26px; }
+  .anima .fala h1, .anima .fala h2 { font-size: clamp(2rem, min(4.3vw, 7.6vh), 4.5rem); max-width: 10.5em; }
+  .anima .final h2 { font-size: clamp(1.8rem, min(3.3vw, 6vh), 3.4rem); }
+  .anima .fala p { max-width: 19em; }
+  .anima .acao { flex-direction: row; align-items: center; gap: 22px; }
+  .anima .legendas li { left: var(--margem); right: auto; bottom: 36px; width: 340px; }
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .anima .acao { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+.provisorio { padding: 96px var(--margem); }
+.provisorio h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+.provisorio p { margin-top: 14px; }
+.provisorio:focus { outline: none; }

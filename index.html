@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noite Clara | Câmeras e segurança eletrônica</title>
+<meta name="description" content="Página de demonstração da Noite Clara, empresa fictícia de câmeras e segurança eletrônica para casas e comércios.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#11171a">
+<link rel="preload" href="fontes/archivo-larga-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+/* A casa já iluminada é o padrão. O escuro só entra se for possível animar. */
+if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)').matches)
+  document.documentElement.classList.add('anima');
+</script>
+<script src="js/cena.js" defer onerror="document.documentElement.classList.remove('anima')"></script>
+</head>
+<body>
+<a class="pular" href="#contato">Pular a cena</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Noite Clara</a>
+</header>
+
+<main>
+<section class="cena" id="inicio" aria-labelledby="titulo">
+  <div class="fixo">
+
+    <div class="fala abertura">
+      <div>
+        <h1 id="titulo">Veja sua casa mesmo quando não está nela</h1>
+        <p>Câmeras e segurança eletrônica para casas e comércios.</p>
+      </div>
+      <div class="acao">
+        <a class="botao" href="#contato">Pedir uma visita</a>
+        <span class="dica" aria-hidden="true">Role para acender as câmeras</span>
+      </div>
+    </div>
+
+    <div class="moldura">
+      <div class="palco">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/ceu-alta.svg"><img class="camada ceu" src="img/cena/ceu-larga.svg" alt=""></picture>
+        <div class="casa">
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/noite-alta.svg"><img class="camada" src="img/cena/noite-larga.svg" alt="Ilustração de um sobrado brasileiro à noite, com muro, portão, garagem e quintal."></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/acesa-alta.svg"><img class="camada luz" data-luz="todas" src="img/cena/acesa-larga.svg" alt=""></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/portao-alta.svg"><img class="camada luz" data-luz="1" src="img/cena/portao-larga.svg" alt=""></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/garagem-alta.svg"><img class="camada luz" data-luz="2" src="img/cena/garagem-larga.svg" alt=""></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/quintal-alta.svg"><img class="camada luz" data-luz="3" src="img/cena/quintal-larga.svg" alt=""></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/porta-alta.svg"><img class="camada luz" data-luz="4" src="img/cena/porta-larga.svg" alt=""></picture>
+          <nav class="marcadores" aria-label="Câmeras da casa">
+            <a class="marcador m-portao" href="#cam-portao" data-camera="1" aria-describedby="cam-portao"><span class="etiqueta">Portão</span></a>
+            <a class="marcador m-garagem" href="#cam-garagem" data-camera="2" aria-describedby="cam-garagem"><span class="etiqueta">Garagem</span></a>
+            <a class="marcador m-quintal" href="#cam-quintal" data-camera="3" aria-describedby="cam-quintal"><span class="etiqueta">Quintal</span></a>
+            <a class="marcador m-porta" href="#cam-porta" data-camera="4" aria-describedby="cam-porta"><span class="etiqueta">Porta de entrada</span></a>
+          </nav>
+        </div>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/plantas-alta.svg"><img class="camada plantas" src="img/cena/plantas-larga.svg" alt=""></picture>
+      </div>
+    </div>
+
+    <ul class="legendas">
+      <li id="cam-portao" data-legenda="1"><h2>Portão</h2><p>Mostra a calçada e quem chega, antes de você abrir. Hoje, uma encomenda.</p></li>
+      <li id="cam-garagem" data-legenda="2"><h2>Garagem</h2><p>Cobre o carro, a bicicleta e a entrada de veículos.</p></li>
+      <li id="cam-quintal" data-legenda="3"><h2>Quintal</h2><p>Alcança o gramado, o varal e o cachorro, que devia estar dormindo.</p></li>
+      <li id="cam-porta" data-legenda="4"><h2>Porta de entrada</h2><p>Registra quem entra e quem sai. O gato só espera alguém abrir.</p></li>
+    </ul>
+
+    <div class="fala final">
+      <div>
+        <h2>A casa inteira à vista</h2>
+        <p>Quatro câmeras, quatro cantos cobertos.</p>
+      </div>
+      <div class="acao"><a class="botao" href="#contato">Pedir uma visita</a></div>
+    </div>
+  </div>
+
+  <div class="passos" aria-hidden="true"><i data-passo="0"></i><i data-passo="1"></i><i data-passo="2"></i><i data-passo="3"></i><i data-passo="4"></i><i data-passo="5"></i></div>
+</section>
+
+<!-- Provisório: as demais seções e o contato simulado entram na etapa 2 -->
+<section class="provisorio" id="contato" tabindex="-1">
+  <h2>Pedir uma visita</h2>
+  <p>O contato simulado entra na próxima etapa.</p>
+</section>
+</main>
+</body>
+</html>
