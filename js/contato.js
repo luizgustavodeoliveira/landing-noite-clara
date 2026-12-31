@@ -7,14 +7,17 @@
   var confirmacao = document.getElementById('confirmacao');
   var texto = document.getElementById('confirmacao-texto');
   var deNovo = document.getElementById('de-novo');
-  var plano = document.getElementById('plano');
+  var resumo = document.getElementById('resumo-pedido');
+  var protocolo = document.getElementById('protocolo');
   var enviar = form.querySelector('[type="submit"]');
 
   enviar.disabled = false;
 
   // "Quero este" nos cartões já deixa o plano escolhido no formulário.
   document.querySelectorAll('[data-plano]').forEach(function (link) {
-    link.addEventListener('click', function () { plano.value = link.dataset.plano; });
+    link.addEventListener('click', function () {
+      form.querySelector('[name="plano"][value="' + link.dataset.plano + '"]').checked = true;
+    });
   });
 
   function digitos(valor) { return valor.replace(/\D/g, ''); }
@@ -40,7 +43,7 @@
   var alvos = {
     nome: document.getElementById('nome'),
     telefone: document.getElementById('telefone'),
-    imovel: form.querySelector('fieldset')
+    imovel: document.getElementById('grupo-imovel')
   };
 
   function checar(nome) {
@@ -80,9 +83,27 @@
 
     var dados = new FormData(form);
     var primeiroNome = dados.get('nome').trim().split(/\s+/)[0];
-    texto.textContent = 'Obrigado, ' + primeiroNome + '. Numa empresa de verdade, alguém ligaria para '
-      + dados.get('telefone') + ' no período da ' + dados.get('horario').toLowerCase()
-      + ' para marcar a visita.';
+    texto.textContent = 'Obrigado, ' + primeiroNome + '. Numa empresa de verdade, alguém ligaria '
+      + 'no período da ' + dados.get('horario').toLowerCase() + ' para marcar a visita.';
+
+    // Resumo do pedido, montado com textContent: nada do que foi digitado vira HTML.
+    var plano = form.querySelector('[name="plano"]:checked').closest('label').textContent.trim();
+    var linhas = [
+      ['Nome', dados.get('nome').trim()],
+      ['Telefone', dados.get('telefone')],
+      ['Local', dados.get('bairro').trim()],
+      ['Imóvel', dados.get('imovel')],
+      ['Plano', plano],
+      ['Horário', dados.get('horario')]
+    ];
+    resumo.replaceChildren();
+    linhas.forEach(function (linha) {
+      if (!linha[1]) return;
+      var dt = document.createElement('dt'); dt.textContent = linha[0];
+      var dd = document.createElement('dd'); dd.textContent = linha[1];
+      resumo.append(dt, dd);
+    });
+    protocolo.textContent = String(Math.floor(1000 + Math.random() * 9000));
 
     form.hidden = true;
     confirmacao.hidden = false;

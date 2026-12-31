@@ -185,67 +185,106 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
 <section class="contato" id="contato" tabindex="-1" aria-labelledby="titulo-contato">
   <div class="contato-texto">
     <h2 id="titulo-contato">Pedir uma visita</h2>
-    <p class="lide">Deixe um telefone e a gente liga para marcar o melhor dia.</p>
+    <p class="lide">Conte um pouco sobre o imóvel e a gente liga para marcar o melhor dia.</p>
+    <ul class="garantias">
+      <li>Visita técnica sem custo e sem compromisso</li>
+      <li>Retorno em até um dia útil</li>
+      <li>Orçamento por escrito, na hora</li>
+    </ul>
     <p class="aviso"><strong>Formulário de demonstração.</strong> A Noite Clara é uma empresa fictícia e nada do que você digitar sai desta página.</p>
   </div>
 
-  <form class="formulario" id="formulario" novalidate>
-    <div class="campo">
-      <label for="nome">Nome</label>
-      <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" aria-describedby="erro-nome">
-      <p class="erro" id="erro-nome"></p>
-    </div>
-    <div class="campo">
-      <label for="telefone">Telefone ou WhatsApp</label>
-      <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 91234-5678" aria-describedby="dica-telefone erro-telefone">
-      <p class="dica-campo" id="dica-telefone">Com DDD.</p>
-      <p class="erro" id="erro-telefone"></p>
-    </div>
-    <div class="campo">
-      <label for="bairro">Bairro e cidade <span class="opcional">(opcional)</span></label>
-      <input id="bairro" name="bairro" type="text" autocomplete="address-level2">
-    </div>
-    <fieldset class="campo" aria-describedby="erro-imovel">
-      <legend>Tipo de imóvel</legend>
-      <div class="opcoes">
-        <label class="opcao"><input type="radio" name="imovel" value="Casa" required> Casa</label>
-        <label class="opcao"><input type="radio" name="imovel" value="Apartamento"> Apartamento</label>
-        <label class="opcao"><input type="radio" name="imovel" value="Comércio"> Comércio</label>
-      </div>
-      <p class="erro" id="erro-imovel"></p>
-    </fieldset>
-    <div class="campo">
-      <label for="plano">Plano de interesse</label>
-      <select id="plano" name="plano">
-        <option value="indeciso">Ainda não sei</option>
-        <option value="casa">Casa</option>
-        <option value="comercio">Comércio</option>
-        <option value="monitorada">Monitorada</option>
-      </select>
-    </div>
-    <div class="campo">
-      <label for="horario">Melhor horário para ligarmos</label>
-      <select id="horario" name="horario">
-        <option>Manhã</option>
-        <option>Tarde</option>
-        <option>Noite</option>
-      </select>
-    </div>
-    <div class="campo largo">
-      <label for="mensagem">Algo que devemos saber? <span class="opcional">(opcional)</span></label>
-      <textarea id="mensagem" name="mensagem" rows="4" maxlength="600"></textarea>
-    </div>
-    <div class="largo">
-      <button class="botao" type="submit" disabled>Pedir visita</button>
-      <noscript><p class="dica-campo">O envio simulado precisa de JavaScript.</p></noscript>
-    </div>
-  </form>
+  <div class="painel">
+    <form class="formulario" id="formulario" novalidate>
+      <fieldset class="bloco">
+        <legend><span class="num" aria-hidden="true">01</span> Quem é você</legend>
+        <div class="campos">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Ex.: Maria Souza" aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome"></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone ou WhatsApp</label>
+            <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 91234-5678" aria-describedby="dica-telefone erro-telefone">
+            <p class="dica-campo" id="dica-telefone">Com DDD.</p>
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+          <div class="campo largo">
+            <label for="bairro">Bairro e cidade <span class="opcional">opcional</span></label>
+            <input id="bairro" name="bairro" type="text" autocomplete="address-level2" placeholder="Vila Mariana, São Paulo">
+          </div>
+        </div>
+      </fieldset>
 
-  <div class="confirmacao" id="confirmacao" tabindex="-1" role="region" aria-labelledby="titulo-confirmacao" hidden>
-    <h3 id="titulo-confirmacao">Pedido recebido. Só que não.</h3>
-    <p id="confirmacao-texto"></p>
-    <p>Como esta é uma página de demonstração, nada foi enviado e nenhum dado foi guardado.</p>
-    <button class="botao vazado" type="button" id="de-novo">Preencher de novo</button>
+      <fieldset class="bloco">
+        <legend><span class="num" aria-hidden="true">02</span> O imóvel</legend>
+        <fieldset class="grupo" id="grupo-imovel" aria-describedby="erro-imovel">
+          <legend>Tipo de imóvel</legend>
+          <div class="escolhas">
+            <label class="escolha">
+              <input type="radio" name="imovel" value="Casa" required>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M14 26v-7h4v7"/></svg>
+              <span class="escolha-nome">Casa</span>
+              <span class="escolha-info">Térrea ou sobrado</span>
+            </label>
+            <label class="escolha">
+              <input type="radio" name="imovel" value="Apartamento">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 27V5h14v22"/><path d="M5 27h22"/><path d="M13 10h2M17 10h2M13 15h2M17 15h2M13 20h2M17 20h2"/></svg>
+              <span class="escolha-nome">Apartamento</span>
+              <span class="escolha-info">Porta, sala e varanda</span>
+            </label>
+            <label class="escolha">
+              <input type="radio" name="imovel" value="Comércio">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12 7 6h18l2 6"/><path d="M5 12c0 2 1.6 3 3.6 3s3.6-1 3.6-3c0 2 1.6 3 3.8 3s3.8-1 3.8-3c0 2 1.6 3 3.6 3S27 14 27 12"/><path d="M7 15v12h18V15"/><path d="M13 27v-7h6v7"/></svg>
+              <span class="escolha-nome">Comércio</span>
+              <span class="escolha-info">Loja, escritório ou depósito</span>
+            </label>
+          </div>
+          <p class="erro" id="erro-imovel"></p>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend>Plano de interesse</legend>
+          <div class="fichas">
+            <label class="ficha"><input type="radio" name="plano" value="indeciso" checked><span>Ainda não sei</span></label>
+            <label class="ficha"><input type="radio" name="plano" value="casa"><span>Casa</span></label>
+            <label class="ficha"><input type="radio" name="plano" value="comercio"><span>Comércio</span></label>
+            <label class="ficha"><input type="radio" name="plano" value="monitorada"><span>Monitorada</span></label>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="bloco">
+        <legend><span class="num" aria-hidden="true">03</span> Quando ligar</legend>
+        <fieldset class="grupo">
+          <legend>Melhor horário</legend>
+          <div class="fichas">
+            <label class="ficha"><input type="radio" name="horario" value="Manhã" checked><span>Manhã <small>8h às 12h</small></span></label>
+            <label class="ficha"><input type="radio" name="horario" value="Tarde"><span>Tarde <small>12h às 18h</small></span></label>
+            <label class="ficha"><input type="radio" name="horario" value="Noite"><span>Noite <small>18h às 21h</small></span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="mensagem">Algo que devemos saber? <span class="opcional">opcional</span></label>
+          <textarea id="mensagem" name="mensagem" rows="3" maxlength="600" placeholder="Ex.: tenho cachorro no quintal, o portão é eletrônico…"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="envio">
+        <button class="botao enviar" type="submit" disabled>Pedir visita <span aria-hidden="true">→</span></button>
+        <p class="dica-campo">Leva menos de um minuto.</p>
+        <noscript><p class="dica-campo">O envio simulado precisa de JavaScript.</p></noscript>
+      </div>
+    </form>
+
+    <div class="confirmacao" id="confirmacao" tabindex="-1" role="region" aria-labelledby="titulo-confirmacao" hidden>
+      <p class="selo" aria-hidden="true">Pedido nº <span id="protocolo"></span></p>
+      <h3 id="titulo-confirmacao">Pedido recebido. Só que não.</h3>
+      <p id="confirmacao-texto"></p>
+      <dl class="resumo-pedido" id="resumo-pedido"></dl>
+      <p class="dica-campo">Como esta é uma página de demonstração, nada foi enviado e nenhum dado foi guardado.</p>
+      <button class="botao vazado" type="button" id="de-novo">Preencher de novo</button>
+    </div>
   </div>
 </section>
 </main>
