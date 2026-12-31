@@ -31,13 +31,13 @@
 <link rel="stylesheet" href="css/estilo.css">
 <script>
 /* A casa já iluminada é o padrão. O escuro só entra se for possível animar. */
-if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)').matches)
+if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)').matches)
   document.documentElement.classList.add('anima');
 </script>
 <script src="js/cena.js" defer onerror="document.documentElement.classList.remove('anima')"></script>
 </head>
 <body>
-<a class="pular" href="#como-funciona">Pular a cena</a>
+<a class="pular" href="#como-funciona">Pular para o conteúdo</a>
 
 <header class="topo">
   <a class="marca" href="#inicio">Noite Clara</a>
@@ -60,7 +60,10 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
       </div>
       <div class="acao">
         <a class="botao" href="#contato">Pedir uma visita</a>
-        <span class="dica" aria-hidden="true">Role para acender as câmeras</span>
+        <div class="status">
+          <p class="status-texto" aria-hidden="true"><span class="ponto"></span><span id="status-texto">Ligando as câmeras</span></p>
+          <button class="repetir" type="button" hidden>Ver de novo</button>
+        </div>
       </div>
     </div>
 
@@ -92,16 +95,7 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
       <li id="cam-porta" data-legenda="4"><h2>Porta de entrada</h2><p>Registra quem entra e quem sai. O gato só espera alguém abrir.</p></li>
     </ul>
 
-    <div class="fala final">
-      <div>
-        <h2>A casa inteira à vista</h2>
-        <p>Quatro câmeras, quatro cantos cobertos.</p>
-      </div>
-      <div class="acao"><a class="botao" href="#contato">Pedir uma visita</a></div>
-    </div>
   </div>
-
-  <div class="passos" aria-hidden="true"><i data-passo="0"></i><i data-passo="1"></i><i data-passo="2"></i><i data-passo="3"></i><i data-passo="4"></i><i data-passo="5"></i></div>
 </section>
 
 <section class="secao" id="como-funciona" tabindex="-1" aria-labelledby="titulo-como">

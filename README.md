@@ -1,8 +1,8 @@
 # Noite Clara
 
 Landing page de demonstração de uma empresa **fictícia** de câmeras e segurança eletrônica.
-A página abre com um sobrado ilustrado à noite: conforme a pessoa rola, cada câmera da casa acende
-e mostra o que vê. Depois vêm como funciona, planos, perguntas frequentes e um contato simulado.
+A página abre com um sobrado ilustrado à noite: em cerca de 4 segundos, as quatro câmeras acendem
+uma a uma e a casa fica toda iluminada. Cada câmera pode ser vista de perto tocando no seu marcador. Depois vêm como funciona, planos, perguntas frequentes e um contato simulado.
 
 HTML, CSS e JavaScript puros, sem dependências nem etapa de build.
 
@@ -21,7 +21,7 @@ e acesse `http://localhost:8000`.
 ```
 index.html              página única
 css/estilo.css          todo o visual
-js/cena.js              cena da casa: acende uma câmera por trecho de rolagem
+js/cena.js              cena da casa: sequência automática das câmeras e marcadores
 js/contato.js           validação e confirmação do contato simulado
 img/cena/               camadas SVG da ilustração (versões larga e alta)
 img/compartilhar.jpg    imagem de compartilhamento (Open Graph, 1200x630)
@@ -32,8 +32,10 @@ ferramentas/            script que redesenha a ilustração
 
 ## Seções
 
-1. **Cena da casa** (`#inicio`): a rolagem acende portão, garagem, quintal e porta de entrada, um de cada vez.
-   Os marcadores sobre a casa também acendem a câmera ao serem clicados.
+1. **Cena da casa** (`#inicio`): ao abrir a página, portão, garagem, quintal e porta de entrada acendem
+   um de cada vez, e um contador mostra o andamento. Depois, tocar num marcador acende só aquela câmera
+   e mostra a legenda (Esc ou um novo toque fecha). "Ver de novo" repete a sequência.
+   A cena ocupa uma tela; a rolagem é a normal do navegador.
 2. **Como funciona** (`#como-funciona`): visita técnica, instalação e acesso pelo celular.
 3. **Planos** (`#planos`): Casa, Comércio e Monitorada, sem preço (o orçamento sai na visita).
    "Quero este" já escolhe o plano no formulário.
@@ -53,8 +55,9 @@ o botão fica desativado e um aviso explica o motivo.
 - A cena só anima quando o navegador permite movimento (`prefers-reduced-motion`) e a tela tem
   pelo menos 440 px de altura. Caso contrário, ou sem JavaScript, a casa aparece já iluminada e as
   legendas ficam em lista, todas legíveis.
-- A rolagem nunca é interceptada; o script só observa a posição da página.
-- Link "Pular a cena" no primeiro Tab e foco visível em todos os elementos interativos.
+- A sequência automática termina em menos de 5 segundos e para assim que alguém toca num marcador.
+  Numa aba aberta em segundo plano, ela espera a pessoa chegar.
+- Link "Pular para o conteúdo" no primeiro Tab e foco visível em todos os elementos interativos.
 - Contraste de texto de pelo menos 4,5:1. O laranja sobre fundo claro (3,4:1) aparece só em
   números grandes e ícones, onde o mínimo é 3:1.
 - Campos com rótulo, erros ligados por `aria-describedby` e marcados com `aria-invalid`.
@@ -64,7 +67,7 @@ o botão fica desativado e um aviso explica o motivo.
 
 - Ilustração em SVG; a versão alta só é baixada em telas retrato.
 - As duas fontes são `woff2`, pré-carregadas, com `font-display: swap`.
-- Scripts com `defer`; a animação usa só `transform` e `opacity`, com `requestAnimationFrame`.
+- Scripts com `defer`; a animação usa só `transform` e `opacity`, sem ouvir a rolagem.
 
 ## Publicação
 
@@ -94,6 +97,6 @@ O script imprime as posições das câmeras usadas em `css/estilo.css`.
 
 ## Andamento
 
-- [x] Etapa 1: cena da casa com rolagem
+- [x] Etapa 1: cena da casa (primeiro com rolagem, depois trocada pela sequência automática)
 - [x] Etapa 2: seções "Como funciona", planos, perguntas frequentes e contato simulado
 - [x] Etapa 3: acabamento, acessibilidade, desempenho, Open Graph, favicon e README completo

@@ -44,9 +44,8 @@ ul, ol { list-style: none; }
 .fala h1, .fala h2 { font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem); max-width: 13em; }
 .fala p { margin-top: 14px; font-size: 1.2rem; max-width: 30em; }
 .acao { margin-top: 24px; }
-.dica { display: none; }
 
-.moldura { position: relative; height: min(92vw, 640px); margin: 36px 0; overflow: hidden; }
+.moldura { position: relative; height: min(92vw, 640px); margin: 36px 0; overflow: hidden; overflow: clip; }
 /* O palco cobre a moldura e mantém a proporção da ilustração, para os marcadores baterem com as câmeras */
 .palco { position: absolute; left: 50%; bottom: 0; height: max(100%, 45vw); aspect-ratio: 20 / 9; transform: translateX(-50%); }
 .casa { position: absolute; inset: 0; }
@@ -82,51 +81,57 @@ ul, ol { list-style: none; }
   .etiqueta { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* ---------- Cena: versão com rolagem ---------- */
-.anima .cena { height: 560vh; height: 560svh; }
-.anima .fixo { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; overflow: hidden; }
+/* ---------- Cena: versão animada (as câmeras acendem sozinhas ao abrir a página) ---------- */
+.status { display: none; }
+.anima .fixo { position: relative; height: 92vh; height: 92svh; min-height: 440px; padding: 0; overflow: hidden; overflow: clip; }
 .anima .moldura { position: absolute; inset: 0; height: auto; margin: 0; }
 .anima .palco { height: max(100%, 45vw); bottom: 0; }
-.anima .ceu, .anima .casa, .anima .plantas { will-change: transform; transform-origin: 54% 62%; }
+
+/* Aproximação leve em três profundidades, uma vez só, junto com a sequência */
+.anima .ceu, .anima .casa, .anima .plantas { transform-origin: 54% 62%; animation: aproximar 4.6s cubic-bezier(.25, .6, .3, 1) both; }
+.anima .ceu { --zoom: 1.015; }
+.anima .casa { --zoom: 1.04; }
+.anima .plantas { --zoom: 1.12; }
+@keyframes aproximar { from { transform: none; } to { transform: scale(var(--zoom)); } }
+
 .anima .luz { opacity: 0; transition: opacity .7s ease-out; will-change: opacity; }
 .anima .luz.fraca { opacity: .38; }
 .anima .luz.acesa { opacity: 1; }
 
-.anima .fala { position: absolute; z-index: 2; inset: 0; padding: 92px var(--margem) calc(100lvh - 100svh + 26px); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
-.anima .fala a { pointer-events: auto; }
-.anima .fala, .anima .legendas li { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .4s, transform .4s, visibility 0s .4s; }
-.anima .fala.visivel, .anima .legendas li.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .12s, transform .5s .12s, visibility 0s; }
-.anima .acao { margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
-.anima .dica { display: block; font-size: 1rem; text-shadow: 0 0 6px var(--noite); }
+.anima .fala { position: absolute; z-index: 2; inset: 0; padding: 92px var(--margem) 26px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; animation: surgir .8s .15s both; }
+.anima .fala :is(a, button) { pointer-events: auto; }
+@keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
+.anima .acao { margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center; }
 
-.anima .legendas { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(100lvh - 100svh); display: block; margin: 0; padding: 0; pointer-events: none; }
-.anima .legendas li { position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 16px 18px 18px; background: var(--noite); border-radius: 6px; }
+.anima .status { display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap; min-height: 36px; font-size: .95rem; }
+.status-texto { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: rgb(17 23 26 / .82); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--telha); box-shadow: 0 0 0 0 rgb(228 87 46 / .6); animation: gravando 1.2s ease-out infinite; }
+.cena.pronta .ponto { background: var(--luz); animation: none; box-shadow: 0 0 10px rgb(255 232 176 / .8); }
+@keyframes gravando { to { box-shadow: 0 0 0 9px rgb(228 87 46 / 0); } }
+.repetir { min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 0; background: rgb(17 23 26 / .82); color: var(--luz); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.repetir:hover { color: var(--claro); }
+
+.anima .legendas { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: block; margin: 0; padding: 0; pointer-events: none; }
+.anima .legendas li { position: absolute; left: 12px; right: 12px; bottom: calc(var(--acao, 120px) + 26px + 14px); padding: 16px 18px 18px; background: var(--noite); border-radius: 6px; box-shadow: 0 12px 30px rgb(0 0 0 / .45); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s, transform .3s, visibility 0s .3s; }
+.anima .legendas li.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity .4s, transform .4s, visibility 0s; }
 .anima .legendas p { margin-top: 6px; }
 
-.passos { display: none; }
-.anima .passos { display: block; position: absolute; inset: 0 0 auto; pointer-events: none; }
-.passos i { display: block; height: 92vh; height: 92svh; }
-.passos i:last-child { height: 100vh; height: 100svh; }
-
-.anima .marcador::before { transition: transform .3s; }
+.anima .marcador::before { transition: transform .3s, background-color .3s; }
 .anima .marcador[aria-pressed="true"]::before { transform: scale(1.25); }
 .anima .marcador[aria-pressed="true"] .etiqueta { background: var(--luz); color: var(--texto); }
+.anima .marcador.ligando::before { transform: scale(1.25); background: var(--muro); }
+.anima .marcador.ligando .etiqueta { background: var(--luz); color: var(--texto); }
 
-@media (max-aspect-ratio: 1/1) { .anima .final { padding-top: 40px; } }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
   .m-garagem .etiqueta { left: auto; right: 0; top: -12px; }
 }
 @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
   .anima .fala { justify-content: flex-start; gap: 26px; }
-  .anima .fala h1, .anima .fala h2 { font-size: clamp(2rem, min(4.3vw, 7.6vh), 4.5rem); max-width: 10.5em; }
-  .anima .final h2 { font-size: clamp(1.8rem, min(3.3vw, 6vh), 3.4rem); }
+  .anima .fala h1 { font-size: clamp(2rem, min(4.3vw, 7.6vh), 4.5rem); max-width: 10.5em; }
   .anima .fala p { max-width: 19em; }
-  .anima .acao { flex-direction: row; align-items: center; gap: 22px; }
+  .anima .acao { align-items: flex-start; gap: 16px; text-align: left; }
+  .anima .status { justify-content: flex-start; }
   .anima .legendas li { left: var(--margem); right: auto; bottom: 36px; width: 340px; }
-}
-
-@media (min-width: 700px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
-  .anima .acao { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 
 /* ---------- Seções da página ---------- */

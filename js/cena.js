@@ -1,5 +1,6 @@
-/* Cena da casa: acende uma câmera por trecho de rolagem.
-   A rolagem nunca é interceptada: aqui só se observa a posição da página. */
+/* Cena da casa: ao abrir a página, as quatro câmeras acendem uma a uma e a casa fica toda iluminada.
+   A sequência termina em menos de 5 segundos e para assim que alguém toca num marcador.
+   Depois disso, cada marcador acende a sua câmera e mostra a legenda. A rolagem é sempre a normal. */
 (function () {
   'use strict';
 
@@ -7,18 +8,17 @@
   var cena = document.querySelector('.cena');
   var luzes = cena.querySelectorAll('.luz');
   var legendas = cena.querySelectorAll('[data-legenda]');
-  var abertura = cena.querySelector('.abertura');
-  var final = cena.querySelector('.final');
-  var camadas = [
-    [cena.querySelector('.ceu'), 0.015],
-    [cena.querySelector('.casa'), 0.06],
-    [cena.querySelector('.plantas'), 0.3]
-  ];
-  var FIM = 5;
-  var passo = 0;       // trecho atual da rolagem: 0 abertura, 1 a 4 câmeras, 5 casa toda
-  var escolhida = 0;   // câmera escolhida no marcador; vale até o próximo trecho
-  var observador = null;
-  var agendado = false;
+  var acao = cena.querySelector('.acao');
+  var statusTexto = document.getElementById('status-texto');
+  var repetir = cena.querySelector('.repetir');
+
+  var FIM = 5;           // 1 a 4: uma câmera ligando de cada vez; 5: casa toda acesa
+  var INICIO = 500;      // ms até a primeira câmera
+  var INTERVALO = 900;   // ms entre uma etapa e a próxima (a casa toda acende aos 4,1 s)
+  var etapa = FIM;       // sem animação, a casa já começa acesa
+  var escolhida = 0;     // câmera escolhida num marcador
+  var relogio = null;
+  var devolverFoco = false;   // "Ver de novo" some durante a sequência; o foco volta para ele no fim
 
   // Links viram botões; sem JavaScript eles levam à legenda correspondente.
   var marcadores = Array.prototype.map.call(cena.querySelectorAll('.marcador'), function (link) {
@@ -34,8 +34,12 @@
     return botao;
   });
 
+  function animando() { return raiz.classList.contains('anima'); }
+
   function escolher(numero) {
-    if (!raiz.classList.contains('anima')) {
+    parar();
+    etapa = FIM;
+    if (!animando()) {
       legendas[numero - 1].scrollIntoView({ block: 'nearest' });
       escolhida = numero;
     } else {
@@ -45,63 +49,94 @@
   }
 
   function desenhar() {
-    var ativa = escolhida || (passo >= 1 && passo <= 4 ? passo : 0);
-    var tudo = passo === FIM;
+    var tudo = etapa === FIM;
+    var ligando = tudo ? 0 : etapa;   // câmera que está acendendo na sequência
+    var ativa = escolhida || ligando;
 
     luzes.forEach(function (luz) {
       var numero = Number(luz.dataset.luz);        // "todas" vira NaN
-      var acesa = tudo || numero === ativa;
+      var geral = isNaN(numero);
+      var acesa = geral ? tudo && !escolhida : numero === ativa;
+      var fraca = !acesa && (geral ? tudo : numero <= etapa);
       luz.classList.toggle('acesa', acesa);
-      luz.classList.toggle('fraca', !acesa && numero <= passo);
+      luz.classList.toggle('fraca', fraca);
     });
     legendas.forEach(function (item) {
-      item.classList.toggle('visivel', Number(item.dataset.legenda) === ativa);
+      item.classList.toggle('visivel', Number(item.dataset.legenda) === escolhida);
     });
     marcadores.forEach(function (botao) {
-      botao.setAttribute('aria-pressed', String(Number(botao.dataset.camera) === ativa));
+      var numero = Number(botao.dataset.camera);
+      botao.setAttribute('aria-pressed', String(numero === escolhida));
+      botao.classList.toggle('ligando', numero === ligando);
     });
-    abertura.classList.toggle('visivel', passo === 0 && !ativa);
-    final.classList.toggle('visivel', tudo && !ativa);
+
+    cena.classList.toggle('pronta', tudo);
+    statusTexto.textContent = tudo
+      ? '4 câmeras ao vivo · toque nos pontos'
+      : 'Ligando câmeras · ' + etapa + ' de 4';
+    repetir.hidden = !tudo;
+    if (animando()) medir();
   }
 
-  // Aproximação leve em três profundidades, só com transform.
-  function aproximar() {
-    agendado = false;
-    var curso = cena.offsetHeight - window.innerHeight;
-    var t = Math.min(1, Math.max(0, window.scrollY / curso));
-    camadas.forEach(function (c) { c[0].style.transform = 'scale(' + (1 + c[1] * t).toFixed(4) + ')'; });
+  function avancar() {
+    etapa += 1;
+    desenhar();
+    relogio = etapa < FIM ? setTimeout(avancar, INTERVALO) : null;
+    if (etapa === FIM && devolverFoco) { devolverFoco = false; repetir.focus(); }
   }
-  function aoRolar() {
-    if (!agendado) { agendado = true; requestAnimationFrame(aproximar); }
+
+  function parar() {
+    clearTimeout(relogio);
+    relogio = null;
+    devolverFoco = false;
   }
+
+  function tocar() {
+    var foco = devolverFoco;
+    parar();
+    devolverFoco = foco;
+    etapa = 0;
+    escolhida = 0;
+    desenhar();
+    relogio = setTimeout(avancar, INICIO);
+  }
+
+  // No celular a legenda fica logo acima do botão; a altura dele varia com a fonte.
+  function medir() { cena.style.setProperty('--acao', acao.offsetHeight + 'px'); }
 
   function ligar() {
     raiz.classList.add('anima');
-    observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) { passo = Number(e.target.dataset.passo); escolhida = 0; }
-      });
+    medir();
+    // Aba aberta em segundo plano: a sequência espera a pessoa chegar.
+    if (document.hidden) {
+      etapa = 0;
       desenhar();
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    cena.querySelectorAll('[data-passo]').forEach(function (el) { observador.observe(el); });
-    window.addEventListener('scroll', aoRolar, { passive: true });
-    window.addEventListener('resize', aoRolar);
-    desenhar();
-    aproximar();
+      document.addEventListener('visibilitychange', function esperar() {
+        if (document.hidden) return;
+        document.removeEventListener('visibilitychange', esperar);
+        if (animando()) tocar();
+      });
+    } else {
+      tocar();
+    }
   }
 
   function desligar() {
     raiz.classList.remove('anima');
-    if (observador) { observador.disconnect(); observador = null; }
-    window.removeEventListener('scroll', aoRolar);
-    window.removeEventListener('resize', aoRolar);
-    camadas.forEach(function (c) { c[0].style.transform = ''; });
+    parar();
+    etapa = FIM;
     escolhida = 0;
     desenhar();
   }
 
+  repetir.addEventListener('click', function () { devolverFoco = true; tocar(); });
+  window.addEventListener('resize', medir);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && escolhida) { escolhida = 0; desenhar(); }
+  });
+
   // Acompanha mudança de preferência ou giro do aparelho com a página aberta.
   var podeAnimar = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)');
   podeAnimar.addEventListener('change', function () { podeAnimar.matches ? ligar() : desligar(); });
-  if (raiz.classList.contains('anima')) ligar();
+  if (animando()) ligar(); else desenhar();
 })();
