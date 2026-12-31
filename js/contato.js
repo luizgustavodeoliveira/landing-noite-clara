@@ -13,11 +13,24 @@
 
   enviar.disabled = false;
 
-  // "Quero este" nos cartões já deixa o plano escolhido no formulário.
+  // "Quero este" nos cartões já deixa o plano escolhido no formulário e, quando o plano indica,
+  // o tipo de imóvel também. O Monitorada serve para qualquer imóvel, então não marca nenhum.
+  var imovelAutomatico = null;   // opção marcada por um "Quero este", e não pela pessoa
   document.querySelectorAll('[data-plano]').forEach(function (link) {
     link.addEventListener('click', function () {
       form.querySelector('[name="plano"][value="' + link.dataset.plano + '"]').checked = true;
+      if (link.dataset.imovel) {
+        imovelAutomatico = form.querySelector('[name="imovel"][value="' + link.dataset.imovel + '"]');
+        imovelAutomatico.checked = true;
+        if (alvos.imovel.hasAttribute('aria-invalid')) checar('imovel');
+      } else if (imovelAutomatico && imovelAutomatico.checked) {
+        imovelAutomatico.checked = false;
+        imovelAutomatico = null;
+      }
     });
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'imovel') imovelAutomatico = null;   // a pessoa escolheu: fica como está
   });
 
   function digitos(valor) { return valor.replace(/\D/g, ''); }

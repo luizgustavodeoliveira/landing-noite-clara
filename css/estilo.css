@@ -103,13 +103,19 @@ ul, ol { list-style: none; }
 @keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
 .anima .acao { margin-top: 0; display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center; }
 
-.anima .status { display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap; min-height: 36px; font-size: .95rem; }
-.status-texto { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: rgb(17 23 26 / .82); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--telha); box-shadow: 0 0 0 0 rgb(228 87 46 / .6); animation: gravando 1.2s ease-out infinite; }
+.anima .status { display: flex; justify-content: center; }
+.status-caixa { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: rgb(17 23 26 / .82); font-size: .95rem; }
+.fala .status-texto { margin: 0; max-width: none; font-size: inherit; }
+.status-texto { display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--telha); box-shadow: 0 0 0 0 rgb(228 87 46 / .6); animation: gravando 1.2s ease-out infinite; }
 .cena.pronta .ponto { background: var(--luz); animation: none; box-shadow: 0 0 10px rgb(255 232 176 / .8); }
 @keyframes gravando { to { box-shadow: 0 0 0 9px rgb(228 87 46 / 0); } }
-.repetir { min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 0; background: rgb(17 23 26 / .82); color: var(--luz); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.repetir:hover { color: var(--claro); }
+.repetir { position: relative; display: grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--luz); cursor: pointer; }
+.repetir::before { content: ""; position: absolute; left: -5px; top: 7px; bottom: 7px; width: 1px; background: rgb(244 246 245 / .22); }
+.repetir::after { content: ""; position: absolute; inset: -6px; }  /* área de toque de 44 px */
+.repetir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s; }
+.repetir:hover { background: rgb(255 232 176 / .14); }
+.repetir:hover svg { transform: rotate(-90deg); }
 
 .anima .legendas { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: block; margin: 0; padding: 0; pointer-events: none; }
 .anima .legendas li { position: absolute; left: 12px; right: 12px; bottom: calc(var(--acao, 120px) + 26px + 14px); padding: 16px 18px 18px; background: var(--noite); border-radius: 6px; box-shadow: 0 12px 30px rgb(0 0 0 / .45); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s, transform .3s, visibility 0s .3s; }

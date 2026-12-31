@@ -61,8 +61,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)'
       <div class="acao">
         <a class="botao" href="#contato">Pedir uma visita</a>
         <div class="status">
+          <div class="status-caixa">
           <p class="status-texto" aria-hidden="true"><span class="ponto"></span><span id="status-texto">Ligando as câmeras</span></p>
-          <button class="repetir" type="button" hidden>Ver de novo</button>
+          <button class="repetir" type="button" aria-label="Ver a sequência de novo" title="Ver de novo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4.5h4.5"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -129,7 +131,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)'
         <li>7 dias de gravação na nuvem</li>
         <li>Aplicativo para toda a família</li>
       </ul>
-      <a class="botao vazado" href="#contato" data-plano="casa">Quero este</a>
+      <a class="botao vazado" href="#contato" data-plano="casa" data-imovel="Casa">Quero este</a>
     </li>
     <li class="cartao destaque">
       <h3>Comércio</h3>
@@ -139,7 +141,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)'
         <li>30 dias de gravação, no local e na nuvem</li>
         <li>Acesso separado para cada funcionário</li>
       </ul>
-      <a class="botao" href="#contato" data-plano="comercio">Quero este</a>
+      <a class="botao" href="#contato" data-plano="comercio" data-imovel="Comércio">Quero este</a>
     </li>
     <li class="cartao">
       <h3>Monitorada</h3>
