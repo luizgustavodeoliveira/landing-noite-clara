@@ -16,6 +16,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--claro); color: var(--texto); font: 400 1.125rem/1.5 "Noite Clara Texto", system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+p { text-wrap: pretty; }
+::selection { background: var(--luz); color: var(--texto); }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.05; text-wrap: balance; }
 ul, ol { list-style: none; }
 [hidden] { display: none !important; }
@@ -28,7 +30,11 @@ ul, ol { list-style: none; }
 .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 4px; background: var(--telha); color: var(--texto); font-weight: 700; text-decoration: none; }
 .botao:hover { background: var(--luz); }
 
-.topo { position: absolute; z-index: 5; inset: 0 0 auto; padding: 10px var(--margem); }
+.topo { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px var(--margem); }
+.menu { display: none; gap: 4px; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; color: var(--claro); text-decoration: none; font-weight: 700; font-size: 1rem; text-shadow: 0 0 8px var(--noite); }
+.menu a:hover { background: rgb(17 23 26 / .7); color: var(--luz); }
+@media (min-width: 900px) and (min-height: 440px) { .menu { display: flex; } }
 .marca { display: inline-flex; align-items: center; min-height: 44px; color: var(--claro); font: 800 1.05rem/1 var(--titulo); text-decoration: none; }
 
 /* ---------- Cena: versão parada (sem JavaScript ou com movimento reduzido) ---------- */
@@ -198,3 +204,15 @@ fieldset[aria-invalid="true"] .opcao { border-color: var(--telha); }
 @media (min-width: 1000px) {
   .contato { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
 }
+
+/* ---------- Acabamento ---------- */
+.botao, .menu a, .rodape a, .perguntas summary::after { transition: background-color .2s, color .2s, box-shadow .2s, transform .2s; }
+.botao:active { transform: translateY(1px); }
+.perguntas summary:hover { color: #b8391a; }
+.perguntas summary:hover::after { transform: translateY(-50%) scale(1.15); }
+.rodape a:hover { color: var(--claro); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+

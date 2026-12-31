@@ -7,7 +7,27 @@
 <meta name="description" content="Página de demonstração da Noite Clara, empresa fictícia de câmeras e segurança eletrônica para casas e comércios.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#11171a">
+<meta name="color-scheme" content="light">
+
+<!-- Compartilhamento: o og:image precisa de endereço absoluto. Troque a base se o site mudar de lugar. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Noite Clara">
+<meta property="og:title" content="Noite Clara | Veja sua casa mesmo quando não está nela">
+<meta property="og:description" content="Câmeras e segurança eletrônica para casas e comércios. Página de demonstração de uma empresa fictícia.">
+<meta property="og:url" content="https://luizgustavodeoliveira.github.io/landing-noite-clara/">
+<meta property="og:image" content="https://luizgustavodeoliveira.github.io/landing-noite-clara/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sobrado ilustrado à noite, com as janelas acesas, ao lado do título Veja sua casa mesmo quando não está nela.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
 <link rel="preload" href="fontes/archivo-larga-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 <script>
 /* A casa já iluminada é o padrão. O escuro só entra se for possível animar. */
@@ -21,6 +41,12 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
 
 <header class="topo">
   <a class="marca" href="#inicio">Noite Clara</a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </nav>
 </header>
 
 <main>
@@ -42,7 +68,7 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
       <div class="palco">
         <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/ceu-alta.svg"><img class="camada ceu" src="img/cena/ceu-larga.svg" alt=""></picture>
         <div class="casa">
-          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/noite-alta.svg"><img class="camada" src="img/cena/noite-larga.svg" alt="Ilustração de um sobrado brasileiro à noite, com muro, portão, garagem e quintal."></picture>
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/noite-alta.svg"><img class="camada" src="img/cena/noite-larga.svg" fetchpriority="high" alt="Ilustração de um sobrado brasileiro à noite, com muro, portão, garagem e quintal."></picture>
           <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/acesa-alta.svg"><img class="camada luz" data-luz="todas" src="img/cena/acesa-larga.svg" alt=""></picture>
           <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/portao-alta.svg"><img class="camada luz" data-luz="1" src="img/cena/portao-larga.svg" alt=""></picture>
           <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cena/garagem-alta.svg"><img class="camada luz" data-luz="2" src="img/cena/garagem-larga.svg" alt=""></picture>
@@ -215,8 +241,8 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
     </div>
   </form>
 
-  <div class="confirmacao" id="confirmacao" tabindex="-1" hidden>
-    <h3>Pedido recebido. Só que não.</h3>
+  <div class="confirmacao" id="confirmacao" tabindex="-1" role="region" aria-labelledby="titulo-confirmacao" hidden>
+    <h3 id="titulo-confirmacao">Pedido recebido. Só que não.</h3>
     <p id="confirmacao-texto"></p>
     <p>Como esta é uma página de demonstração, nada foi enviado e nenhum dado foi guardado.</p>
     <button class="botao vazado" type="button" id="de-novo">Preencher de novo</button>
