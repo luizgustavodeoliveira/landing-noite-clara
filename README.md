@@ -6,8 +6,13 @@ HTML, CSS e JavaScript puros, sem build: basta abrir `index.html`.
 ## Andamento
 
 - [x] Etapa 1: cena da casa com rolagem
-- [ ] Etapa 2: demais seções e contato simulado (**próximo passo**; substituir a seção provisória `#contato`)
-- [ ] Etapa 3: acabamento, acessibilidade, desempenho, Open Graph, favicon e README completo
+- [x] Etapa 2: seções "Como funciona", planos, perguntas frequentes e contato simulado
+- [ ] Etapa 3: acabamento, acessibilidade, desempenho, Open Graph, favicon e README completo (**próximo passo**)
+
+## Contato simulado
+
+O formulário de `#contato` valida os campos e mostra uma confirmação, tudo em `js/contato.js`.
+Nada é enviado nem guardado: não há requisição, cookie nem armazenamento local.
 
 ## Ilustração
 

@@ -17,7 +17,7 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
 <script src="js/cena.js" defer onerror="document.documentElement.classList.remove('anima')"></script>
 </head>
 <body>
-<a class="pular" href="#contato">Pular a cena</a>
+<a class="pular" href="#como-funciona">Pular a cena</a>
 
 <header class="topo">
   <a class="marca" href="#inicio">Noite Clara</a>
@@ -78,11 +78,156 @@ if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-prefe
   <div class="passos" aria-hidden="true"><i data-passo="0"></i><i data-passo="1"></i><i data-passo="2"></i><i data-passo="3"></i><i data-passo="4"></i><i data-passo="5"></i></div>
 </section>
 
-<!-- Provisório: as demais seções e o contato simulado entram na etapa 2 -->
-<section class="provisorio" id="contato" tabindex="-1">
-  <h2>Pedir uma visita</h2>
-  <p>O contato simulado entra na próxima etapa.</p>
+<section class="secao" id="como-funciona" tabindex="-1" aria-labelledby="titulo-como">
+  <h2 id="titulo-como">Do pedido à primeira imagem</h2>
+  <p class="lide">Três passos, e quase todo o trabalho fica com a gente.</p>
+  <ol class="etapas">
+    <li>
+      <h3>Visita técnica</h3>
+      <p>Um técnico percorre o imóvel com você, marca os pontos cegos e diz quantas câmeras resolvem. A visita não tem custo.</p>
+    </li>
+    <li>
+      <h3>Instalação em um dia</h3>
+      <p>Fios embutidos ou presos com acabamento, sem quebrar parede. A equipe deixa tudo limpo e testado antes de ir embora.</p>
+    </li>
+    <li>
+      <h3>A casa no celular</h3>
+      <p>Você vê as câmeras ao vivo no aplicativo e recebe aviso quando alguém passa pelo portão de madrugada.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="secao planos" id="planos" aria-labelledby="titulo-planos">
+  <h2 id="titulo-planos">Por onde começar</h2>
+  <p class="lide">O preço sai na visita, depois de ver o imóvel. Estes são os pontos de partida.</p>
+  <ul class="cartoes">
+    <li class="cartao">
+      <h3>Casa</h3>
+      <p class="resumo">Para sobrados, casas térreas e apartamentos.</p>
+      <ul class="itens">
+        <li>2 a 4 câmeras com visão noturna</li>
+        <li>7 dias de gravação na nuvem</li>
+        <li>Aplicativo para toda a família</li>
+      </ul>
+      <a class="botao vazado" href="#contato" data-plano="casa">Quero este</a>
+    </li>
+    <li class="cartao destaque">
+      <h3>Comércio</h3>
+      <p class="resumo">Para lojas, escritórios e pequenos depósitos.</p>
+      <ul class="itens">
+        <li>4 a 8 câmeras, dentro e fora</li>
+        <li>30 dias de gravação, no local e na nuvem</li>
+        <li>Acesso separado para cada funcionário</li>
+      </ul>
+      <a class="botao" href="#contato" data-plano="comercio">Quero este</a>
+    </li>
+    <li class="cartao">
+      <h3>Monitorada</h3>
+      <p class="resumo">Câmeras e alarme ligados a uma central.</p>
+      <ul class="itens">
+        <li>Sensores nas portas e janelas</li>
+        <li>Central acompanhando 24 horas</li>
+        <li>Ligação para você quando o alarme dispara</li>
+      </ul>
+      <a class="botao vazado" href="#contato" data-plano="monitorada">Quero este</a>
+    </li>
+  </ul>
+</section>
+
+<section class="secao duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+  <h2 id="titulo-duvidas">Perguntas frequentes</h2>
+  <div class="perguntas">
+    <details>
+      <summary>As câmeras funcionam sem internet?</summary>
+      <p>Funcionam e continuam gravando no aparelho instalado no imóvel. Só a visão pelo celular e a cópia na nuvem esperam a internet voltar.</p>
+    </details>
+    <details>
+      <summary>E se faltar luz?</summary>
+      <p>O plano Monitorada inclui bateria para manter câmeras e alarme ligados por algumas horas. Nos outros planos ela pode ser adicionada.</p>
+    </details>
+    <details>
+      <summary>Moro de aluguel. Posso instalar?</summary>
+      <p>Pode. A instalação não quebra parede e, na mudança, a equipe tira tudo e leva para o endereço novo.</p>
+    </details>
+    <details>
+      <summary>Quem consegue ver as imagens?</summary>
+      <p>Só as pessoas que você cadastrar no aplicativo. A equipe técnica só acessa o sistema quando você abre um chamado.</p>
+    </details>
+  </div>
+</section>
+
+<section class="contato" id="contato" tabindex="-1" aria-labelledby="titulo-contato">
+  <div class="contato-texto">
+    <h2 id="titulo-contato">Pedir uma visita</h2>
+    <p class="lide">Deixe um telefone e a gente liga para marcar o melhor dia.</p>
+    <p class="aviso"><strong>Formulário de demonstração.</strong> A Noite Clara é uma empresa fictícia e nada do que você digitar sai desta página.</p>
+  </div>
+
+  <form class="formulario" id="formulario" novalidate>
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" aria-describedby="erro-nome">
+      <p class="erro" id="erro-nome"></p>
+    </div>
+    <div class="campo">
+      <label for="telefone">Telefone ou WhatsApp</label>
+      <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 91234-5678" aria-describedby="dica-telefone erro-telefone">
+      <p class="dica-campo" id="dica-telefone">Com DDD.</p>
+      <p class="erro" id="erro-telefone"></p>
+    </div>
+    <div class="campo">
+      <label for="bairro">Bairro e cidade <span class="opcional">(opcional)</span></label>
+      <input id="bairro" name="bairro" type="text" autocomplete="address-level2">
+    </div>
+    <fieldset class="campo" aria-describedby="erro-imovel">
+      <legend>Tipo de imóvel</legend>
+      <div class="opcoes">
+        <label class="opcao"><input type="radio" name="imovel" value="Casa" required> Casa</label>
+        <label class="opcao"><input type="radio" name="imovel" value="Apartamento"> Apartamento</label>
+        <label class="opcao"><input type="radio" name="imovel" value="Comércio"> Comércio</label>
+      </div>
+      <p class="erro" id="erro-imovel"></p>
+    </fieldset>
+    <div class="campo">
+      <label for="plano">Plano de interesse</label>
+      <select id="plano" name="plano">
+        <option value="indeciso">Ainda não sei</option>
+        <option value="casa">Casa</option>
+        <option value="comercio">Comércio</option>
+        <option value="monitorada">Monitorada</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="horario">Melhor horário para ligarmos</label>
+      <select id="horario" name="horario">
+        <option>Manhã</option>
+        <option>Tarde</option>
+        <option>Noite</option>
+      </select>
+    </div>
+    <div class="campo largo">
+      <label for="mensagem">Algo que devemos saber? <span class="opcional">(opcional)</span></label>
+      <textarea id="mensagem" name="mensagem" rows="4" maxlength="600"></textarea>
+    </div>
+    <div class="largo">
+      <button class="botao" type="submit" disabled>Pedir visita</button>
+      <noscript><p class="dica-campo">O envio simulado precisa de JavaScript.</p></noscript>
+    </div>
+  </form>
+
+  <div class="confirmacao" id="confirmacao" tabindex="-1" hidden>
+    <h3>Pedido recebido. Só que não.</h3>
+    <p id="confirmacao-texto"></p>
+    <p>Como esta é uma página de demonstração, nada foi enviado e nenhum dado foi guardado.</p>
+    <button class="botao vazado" type="button" id="de-novo">Preencher de novo</button>
+  </div>
 </section>
 </main>
+
+<footer class="rodape">
+  <p><strong>Noite Clara</strong> é uma empresa fictícia. Esta página é uma demonstração e não vende nada.</p>
+  <a href="#inicio">Voltar ao início</a>
+</footer>
+<script src="js/contato.js" defer></script>
 </body>
 </html>

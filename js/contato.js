@@ -1,0 +1,102 @@
+/* Contato simulado: valida o formulário e mostra uma confirmação.
+   Nada sai desta página: não há requisição, cookie nem armazenamento. */
+(function () {
+  'use strict';
+
+  var form = document.getElementById('formulario');
+  var confirmacao = document.getElementById('confirmacao');
+  var texto = document.getElementById('confirmacao-texto');
+  var deNovo = document.getElementById('de-novo');
+  var plano = document.getElementById('plano');
+  var enviar = form.querySelector('[type="submit"]');
+
+  enviar.disabled = false;
+
+  // "Quero este" nos cartões já deixa o plano escolhido no formulário.
+  document.querySelectorAll('[data-plano]').forEach(function (link) {
+    link.addEventListener('click', function () { plano.value = link.dataset.plano; });
+  });
+
+  function digitos(valor) { return valor.replace(/\D/g, ''); }
+
+  var regras = {
+    nome: function (campo) {
+      if (!campo.value.trim()) return 'Diga como podemos te chamar.';
+      if (campo.value.trim().length < 2) return 'O nome precisa de pelo menos 2 letras.';
+      return '';
+    },
+    telefone: function (campo) {
+      var n = digitos(campo.value);
+      if (!n) return 'Deixe um telefone para a gente ligar.';
+      if (n.length < 10 || n.length > 11) return 'Use o DDD e o número, como (11) 91234-5678.';
+      return '';
+    },
+    imovel: function () {
+      return form.querySelector('[name="imovel"]:checked') ? '' : 'Escolha o tipo de imóvel.';
+    }
+  };
+
+  // Cada regra aponta para o elemento que recebe aria-invalid e para a mensagem de erro.
+  var alvos = {
+    nome: document.getElementById('nome'),
+    telefone: document.getElementById('telefone'),
+    imovel: form.querySelector('fieldset')
+  };
+
+  function checar(nome) {
+    var mensagem = regras[nome](alvos[nome]);
+    var alvo = alvos[nome];
+    document.getElementById('erro-' + nome).textContent = mensagem;
+    if (mensagem) alvo.setAttribute('aria-invalid', 'true');
+    else alvo.removeAttribute('aria-invalid');
+    return !mensagem;
+  }
+
+  // Depois do primeiro erro, a mensagem some assim que o campo fica certo.
+  Object.keys(alvos).forEach(function (nome) {
+    alvos[nome].addEventListener(nome === 'imovel' ? 'change' : 'input', function () {
+      if (alvos[nome].hasAttribute('aria-invalid')) checar(nome);
+    });
+    if (nome !== 'imovel') alvos[nome].addEventListener('blur', function () {
+      if (alvos[nome].value) checar(nome);
+    });
+  });
+
+  // Formata o telefone ao sair do campo, sem brigar com quem está digitando.
+  alvos.telefone.addEventListener('blur', function () {
+    var n = digitos(alvos.telefone.value);
+    if (n.length === 11) alvos.telefone.value = '(' + n.slice(0, 2) + ') ' + n.slice(2, 7) + '-' + n.slice(7);
+    else if (n.length === 10) alvos.telefone.value = '(' + n.slice(0, 2) + ') ' + n.slice(2, 6) + '-' + n.slice(6);
+  });
+
+  form.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    var invalidos = Object.keys(alvos).filter(function (nome) { return !checar(nome); });
+    if (invalidos.length) {
+      var primeiro = alvos[invalidos[0]];
+      (primeiro.tagName === 'FIELDSET' ? primeiro.querySelector('input') : primeiro).focus();
+      return;
+    }
+
+    var dados = new FormData(form);
+    var primeiroNome = dados.get('nome').trim().split(/\s+/)[0];
+    texto.textContent = 'Obrigado, ' + primeiroNome + '. Numa empresa de verdade, alguém ligaria para '
+      + dados.get('telefone') + ' no período da ' + dados.get('horario').toLowerCase()
+      + ' para marcar a visita.';
+
+    form.hidden = true;
+    confirmacao.hidden = false;
+    confirmacao.focus();
+  });
+
+  deNovo.addEventListener('click', function () {
+    form.reset();
+    Object.keys(alvos).forEach(function (nome) {
+      alvos[nome].removeAttribute('aria-invalid');
+      document.getElementById('erro-' + nome).textContent = '';
+    });
+    confirmacao.hidden = true;
+    form.hidden = false;
+    alvos.nome.focus();
+  });
+})();
